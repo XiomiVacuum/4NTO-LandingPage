@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4NTO Project Management | Ori Porat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=Assistant:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0D10;
+    --paper:#FAFAF8;
+    --blue:#1D4ED8;
+    --blue-light:#5B8DEF;
+    --steel:#6B7280;
+    --line:#E4E4E1;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Assistant',sans-serif;background:var(--paper);color:var(--ink);}
+  .font-display{font-family:'Rubik',sans-serif;}
+  .font-mono{font-family:'JetBrains Mono',monospace;}
+
+  .blueprint{
+    background-color:var(--ink);
+    background-image:
+      linear-gradient(rgba(91,141,239,0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,141,239,0.14) 1px, transparent 1px),
+      linear-gradient(rgba(91,141,239,0.28) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,141,239,0.28) 1px, transparent 1px);
+    background-size:14px 14px, 14px 14px, 70px 70px, 70px 70px;
+    background-position:-1px -1px;
+  }
+
+  .dim{position:relative;display:flex;align-items:center;gap:.5rem;}
+  .dim::before, .dim::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35;}
+  .tick{width:1px;height:8px;background:currentColor;opacity:.5;}
+
+  .stamp-rotate{animation:spin 24s linear infinite;}
+  @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+  .accordion-content{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .accordion-item.open .accordion-content{max-height:400px;}
+  .accordion-item.open .chev{transform:rotate(180deg);}
+  .chev{transition:transform .3s ease;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  ::selection{background:var(--blue-light);color:#fff;}
+
+  .card-hover{transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
+  .card-hover:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(29,78,216,.35);border-color:var(--blue);}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ===== HEADER ===== -->
+<header class="fixed top-0 inset-x-0 z-50 bg-[#FAFAF8]/90 backdrop-blur border-b border-[var(--line)]">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display font-900 text-xl tracking-tight flex items-baseline gap-2">
+      <span class="font-black">4NTO</span>
+      <span class="hidden sm:inline text-[10px] font-mono tracking-widest text-[var(--steel)] uppercase">Project Management · Ori Porat</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--steel)]">
+      <a href="#services" class="hover:text-[var(--ink)] transition-colors">Services</a>
+      <a href="#faq" class="hover:text-[var(--ink)] transition-colors">FAQ</a>
+      <a href="index.html" class="hover:text-[var(--ink)] transition-colors">עברית</a>
+    </nav>
+    <a href="#contact" class="rounded-full bg-[var(--ink)] text-white text-sm font-semibold px-5 py-2.5 hover:bg-[var(--blue)] transition-colors">Contact</a>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="top" class="blueprint relative pt-32 pb-24 md:pt-44 md:pb-32 overflow-hidden text-white">
+  <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full border border-[var(--blue-light)]/20"></div>
+  <div class="absolute right-10 bottom-10 hidden lg:block">
+    <svg class="stamp-rotate" width="150" height="150" viewBox="0 0 150 150">
+      <defs><path id="circlePath" d="M 75, 75 m -58, 0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0"/></defs>
+      <circle cx="75" cy="75" r="72" fill="none" stroke="#5B8DEF" stroke-width="1" opacity="0.5"/>
+      <circle cx="75" cy="75" r="58" fill="none" stroke="#5B8DEF" stroke-width="1" opacity="0.4" stroke-dasharray="2 4"/>
+      <text font-family="JetBrains Mono" font-size="8.3" fill="#8FB0F5" letter-spacing="2">
+        <textPath href="#circlePath" startOffset="0%">ISO 13485 • NPI • V&amp;V • R&amp;D •</textPath>
+      </text>
+      <path d="M60 75 l10 10 l22 -24" stroke="#5B8DEF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-6">
+    <div class="dim font-mono text-[11px] tracking-[0.25em] text-[var(--blue-light)] uppercase mb-8 max-w-md">
+      <span class="tick"></span><span class="whitespace-nowrap">Medical Engineering Solutions</span><span class="tick"></span>
+    </div>
+
+    <h1 class="font-display font-black leading-[1.03] text-4xl sm:text-5xl md:text-7xl max-w-4xl">
+      Turning complex technical challenges
+      <span class="text-[var(--blue-light)]">into solutions that work in the field</span>
+    </h1>
+
+    <p class="mt-8 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
+      A mechanical engineer and multidisciplinary project manager with a genuine "Can-Do" approach. Full support
+      from R&amp;D, through subcontractor and integration management, to production line setup (NPI) and strict
+      regulatory compliance in the medical device and defense sectors.
+    </p>
+
+    <div class="mt-10 flex flex-wrap items-center gap-4">
+      <a href="#contact" class="rounded-full bg-[var(--blue)] hover:bg-[var(--blue-light)] transition-colors text-white font-bold text-base px-8 py-4">
+        Book an Initial Consultation →
+      </a>
+      <a href="#services" class="rounded-full border border-white/25 hover:border-white/60 transition-colors text-white/90 font-semibold text-base px-8 py-4">
+        See Services &amp; Value
+      </a>
+    </div>
+
+    <div class="mt-20 grid grid-cols-1 sm:grid-cols-3 gap-8 text-white/85">
+      <div>
+        <div class="font-display font-black text-3xl md:text-4xl">12+ Years</div>
+        <div class="dim font-mono text-[10px] tracking-widest text-[var(--blue-light)] uppercase mt-2"><span class="tick"></span>Engineering &amp; R&amp;D experience<span class="tick"></span></div>
+      </div>
+      <div>
+        <div class="font-display font-black text-3xl md:text-4xl">Global NPI</div>
+        <div class="dim font-mono text-[10px] tracking-widest text-[var(--blue-light)] uppercase mt-2"><span class="tick"></span>Production lines &amp; validation, Israel &amp; abroad<span class="tick"></span></div>
+      </div>
+      <div>
+        <div class="font-display font-black text-3xl md:text-4xl">11+ Years</div>
+        <div class="dim font-mono text-[10px] tracking-widest text-[var(--blue-light)] uppercase mt-2"><span class="tick"></span>Leading projects in the defense sector<span class="tick"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS ===== -->
+<section id="services" class="py-24 md:py-32 bg-[var(--ink)] text-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="dim font-mono text-[11px] tracking-[0.25em] text-[var(--blue-light)] uppercase mb-6 max-w-xs">
+      <span class="tick"></span>Why work with me<span class="tick"></span>
+    </div>
+    <h2 class="font-display font-black text-3xl md:text-5xl max-w-2xl mb-16">The value you get on your project</h2>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="reveal card-hover rounded-3xl border border-white/10 bg-white/[0.03] p-8">
+        <svg class="mb-6" width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="20" stroke="#5B8DEF" stroke-width="1.4"/>
+          <path d="M14 22h4M26 22h4M22 14v4M22 26v4" stroke="#5B8DEF" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="22" cy="22" r="6" stroke="#5B8DEF" stroke-width="1.6"/>
+        </svg>
+        <h3 class="font-display font-bold text-xl mb-3">Hands-On Troubleshooting</h3>
+        <p class="text-white/60 leading-relaxed">
+          Focused, on-site intervention to clear bottlenecks in real time at a project's most critical points —
+          whether engineering, logistical, or operational on the production line.
+        </p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-white/10 bg-white/[0.03] p-8">
+        <svg class="mb-6" width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <rect x="8" y="6" width="28" height="32" rx="3" stroke="#5B8DEF" stroke-width="1.4"/>
+          <path d="M14 15h16M14 21h16M14 27h10" stroke="#5B8DEF" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M14 33.5l3 3 6-6" stroke="#5B8DEF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="font-display font-bold text-xl mb-3">Full Peace of Mind on Subcontractors</h3>
+        <p class="text-white/60 leading-relaxed">
+          Tight, matrixed management of expert subcontractors (mechanical, electronics, software) and suppliers
+          in Israel and abroad. You get one experienced point of contact who owns the full picture — and the result.
+        </p>
+      </div>
+
+      <div class="reveal card-hover rounded-3xl border border-white/10 bg-white/[0.03] p-8">
+        <svg class="mb-6" width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <circle cx="22" cy="22" r="16" stroke="#5B8DEF" stroke-width="1.4"/>
+          <path d="M22 13v9l6 4" stroke="#5B8DEF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="font-display font-bold text-xl mb-3">Engineering Precision &amp; Strict Compliance</h3>
+        <p class="text-white/60 leading-relaxed">
+          Rigorous engineering documentation (DMR/DHF), technical specification writing (PRD), and full test,
+          verification &amp; validation planning (V&amp;V / IQ OQ PQ) under ISO 13485 and strict defense-sector requirements.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="py-24 md:py-32 bg-white border-t border-[var(--line)]">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="dim font-mono text-[11px] tracking-[0.25em] text-[var(--blue)] uppercase mb-6 max-w-xs">
+      <span class="tick"></span>FAQ<span class="tick"></span>
+    </div>
+    <h2 class="font-display font-black text-3xl md:text-5xl mb-14">What clients ask before we start</h2>
+
+    <div id="accordion" class="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+
+      <div class="accordion-item py-2">
+        <button class="w-full flex items-center justify-between text-left py-5 gap-4">
+          <span class="font-display font-semibold text-lg">What industries does 4NTO specialize in?</span>
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-content">
+          <p class="pb-6 text-[var(--steel)] leading-relaxed">Mainly the medical device industry, seed-stage startups, and complex multidisciplinary defense systems that combine mechanics, hardware, and software.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item py-2">
+        <button class="w-full flex items-center justify-between text-left py-5 gap-4">
+          <span class="font-display font-semibold text-lg">Does the service include development-to-production (NPI) support?</span>
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-content">
+          <p class="pb-6 text-[var(--steel)] leading-relaxed">Yes. This includes setting up, running, and validating production lines and cleanrooms (ISO 8) in Israel and abroad, complex technical procurement (BOM management), and production cost optimization.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item py-2">
+        <button class="w-full flex items-center justify-between text-left py-5 gap-4">
+          <span class="font-display font-semibold text-lg">What's your availability and clearance level for sensitive projects?</span>
+          <svg class="chev shrink-0" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5l5 5 5-5" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="accordion-content">
+          <p class="pb-6 text-[var(--steel)] leading-relaxed">With over 11 years of engineering and operational activity in the defense sector, including ongoing reserve duty as a medical engineering officer, I have deep, hands-on experience working under strict information security, compartmentalization, clearance, and risk-management requirements.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT / WHATSAPP FORM ===== -->
+<section id="contact" class="blueprint py-24 md:py-32 text-white">
+  <div class="max-w-xl mx-auto px-6 text-center">
+    <div class="dim font-mono text-[11px] tracking-[0.25em] text-[var(--blue-light)] uppercase mb-6">
+      <span class="tick"></span>Let's talk<span class="tick"></span>
+    </div>
+    <h2 class="font-display font-black text-3xl md:text-5xl mb-4">Let's move your project forward</h2>
+    <p class="text-white/60 mb-10 leading-relaxed">Leave your name and email, and the button will open a direct WhatsApp chat with a ready-made message including your details.</p>
+
+    <form id="wa-form" class="rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-left space-y-5">
+      <div>
+        <label class="block text-xs font-mono tracking-widest text-white/50 uppercase mb-2">Full Name</label>
+        <input required id="wa-name" type="text" placeholder="Your name"
+          class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-[var(--blue-light)] outline-none px-4 py-3 text-white placeholder-white/30 transition-colors">
+      </div>
+      <div>
+        <label class="block text-xs font-mono tracking-widest text-white/50 uppercase mb-2">Email Address</label>
+        <input required id="wa-email" type="email" placeholder="name@company.com"
+          class="w-full rounded-xl bg-white/5 border border-white/15 focus:border-[var(--blue-light)] outline-none px-4 py-3 text-white placeholder-white/30 transition-colors">
+      </div>
+      <button type="submit" class="w-full rounded-xl bg-[var(--blue)] hover:bg-[var(--blue-light)] transition-colors text-white font-bold text-base px-8 py-4">
+        Send Details &amp; Open WhatsApp →
+      </button>
+      <p class="text-[11px] text-white/35 font-mono text-center pt-1">Opens WhatsApp with a pre-filled message · No data shared with third parties</p>
+    </form>
+
+    <div class="mt-10 text-white/50 text-sm space-y-1">
+      <p>oriporat@yahoo.com · +972-54-544-9275</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-[var(--ink)] text-white/40 py-10 border-t border-white/10">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <span class="font-display font-bold text-white/70">4NTO Project Management</span>
+    <span>© 2026 4NTO Project Management. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.accordion-item button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const item = btn.closest('.accordion-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  document.getElementById('wa-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('wa-name').value.trim();
+    const email = document.getElementById('wa-email').value.trim();
+    const phone = '972545449275';
+    const text = `Hi Ori, my name is ${name} (${email}), I'd like to schedule an initial consultation.`;
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank');
+  });
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
